@@ -119,10 +119,31 @@ class Canvas:
                 ):
                     self.pixels[y][x] = key
 
-    def to_image(self):
+    def to_image(self, anchor=None):
+        """RGBA image; with anchor (x, y), padded with transparent pixels so that point is the image's centre."""
+        img = self._image()
+        return centre_on(img, *anchor) if anchor else img
+
+    def _image(self):
         img = Image.new("RGBA", (self.width, self.height), (0, 0, 0, 0))
         for y, row in enumerate(self.pixels):
             for x, key in enumerate(row):
                 if key is not None:
                     img.putpixel((x, y), self.palette.rgba(key))
         return img
+
+
+def centre_on(img, ax, ay):
+    """
+    Pads `img` so the point (ax, ay) is its centre. Coordinates are pixel edges (row y spans y..y+1): a barrel on rows
+    4..9 has its axis at 7; on rows 5..7 at 6.5. Halves and whole numbers only.
+    """
+    for v in (ax, ay):
+        if (v * 2) != int(v * 2):
+            raise ValueError(f"Anchor {v} must be a whole or half pixel.")
+    width = int(round(2 * max(ax, img.width - ax)))
+    height = int(round(2 * max(ay, img.height - ay)))
+    left, top = int(round(width / 2 - ax)), int(round(height / 2 - ay))
+    out = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    out.paste(img, (left, top))
+    return out

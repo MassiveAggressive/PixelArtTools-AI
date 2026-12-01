@@ -79,11 +79,11 @@ def build(args):
         width, height = spec["SIZE"]
         canvas = Canvas(width, height, palette.extended(spec.get("COLORS")))
         spec["draw"](canvas)
-        img = canvas.to_image()
+        img = canvas.to_image(spec.get("ANCHOR"))
         out = os.path.join(project.out, name + ".png")
         os.makedirs(os.path.dirname(out), exist_ok=True)
         img.save(out)
-        line = f"{name}: {project.res(out)} {width}x{height}"
+        line = f"{name}: {project.res(out)} {img.width}x{img.height}"
         if not args.no_bind:
             for target, props in (spec.get("BIND") or {}).items():
                 changed = set_properties(project.path(target), props, project.res(out))

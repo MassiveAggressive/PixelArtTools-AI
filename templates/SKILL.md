@@ -22,6 +22,8 @@ Everything needed is here and in `Docs/ART.md`; do not read engine or game code 
 ```python
 SIZE = (34, 16)                       # width, height in pixels
 COLORS = {"x": "#ff00ff"}             # optional: extra keys beyond Art/palette.json
+ANCHOR = (17, 7)                      # optional: this point becomes the PNG's centre (transparent padding);
+                                      # pixel edges, halves allowed: barrel on rows 4..9 -> y 7
 BIND = {                              # optional: properties written into a .tres when built
     "Resource/Weapons/Minigun.tres": {"Sprite": TEXTURE, "SpriteScale": 3.5},
 }
