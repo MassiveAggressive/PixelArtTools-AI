@@ -1,0 +1,14 @@
+{
+  "tool": "../PixelArtTools/pixelart.py",
+  "godot": "",
+  "palette": "Art/palette.json",
+  "specs": "Art/Sprites",
+  "out": "Resource/Sprites",
+  "preview": ".pixelart",
+  "capture": {
+    "scene": "",
+    "frames": 60,
+    "crop": 0,
+    "set": {}
+  }
+}
